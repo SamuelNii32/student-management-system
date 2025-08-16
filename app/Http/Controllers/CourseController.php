@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Http\Requests\StoreCourseRequest;
 use App\Http\Requests\UpdateCourseRequest;
 use App\Models\Course;
+use App\Models\Professor;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Session;
 
@@ -16,7 +17,7 @@ class CourseController extends Controller
     public function index()
     {
         return view('courses.index', [
-            'courses' => Course::all(),
+            'courses' => Course::with(['professor', 'students'])->get(),
         ]);
     }
 
@@ -25,7 +26,9 @@ class CourseController extends Controller
      */
     public function create()
     {
-        return view('courses.create');
+        return view('courses.create', [
+            'professors' => Professor::all()
+        ]);
     }
 
     /**
@@ -51,7 +54,10 @@ class CourseController extends Controller
      */
     public function edit(Course $course)
     {
-        return view('courses.edit', compact('course'));
+        return view('courses.edit', [
+            'course' => $course,
+            'professors' => Professor::all()
+        ]);
     }
 
     /**

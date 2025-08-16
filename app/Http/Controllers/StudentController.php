@@ -3,8 +3,10 @@
 namespace App\Http\Controllers;
 
 use App\Models\Student;
+use App\Models\Course;
 use App\Http\Requests\StoreStudentRequest;
 use App\Http\Requests\UpdateStudentRequest;
+use Illuminate\Support\Facades\Session;
 
 class StudentController extends Controller
 {
@@ -14,7 +16,7 @@ class StudentController extends Controller
     public function index()
     {
         return view('students.index', [
-            'students' => Student::all()
+            'students' => Student::with('courses')->get()
         ]);
     }
 
@@ -23,10 +25,9 @@ class StudentController extends Controller
      */
     public function create()
     {
-        return view ('students.create');
-        // return view('students.create', [
-        //     'student' => new StoreStudentRequest()
-        // ]);
+        return view('students.create', [
+            'courses' => Course::all()
+        ]);
     }
 
     /**
@@ -34,8 +35,15 @@ class StudentController extends Controller
      */
     public function store(StoreStudentRequest $request)
     {
-        Student::create($request->validated());
-        return redirect() -> route('students.index');
+        $student = Student::create($request->validated());
+        
+        // Attach selected courses to the student
+        if ($request->has('courses')) {
+            $student->courses()->attach($request->courses);
+        }
+        
+        Session::flash('success', 'Student added successfully');
+        return redirect()->route('students.index');
     }
 
     /**
@@ -51,7 +59,10 @@ class StudentController extends Controller
      */
     public function edit(Student $student)
     {
-        return view('students.edit', compact('student'));
+        return view('students.edit', [
+            'student' => $student,
+            'courses' => Course::all()
+        ]);
     }
 
     /**
@@ -59,7 +70,16 @@ class StudentController extends Controller
      */
     public function update(UpdateStudentRequest $request, Student $student)
     {
-         $student->update($request->validated());
+        $student->update($request->validated());
+        
+        // Sync selected courses with the student
+        if ($request->has('courses')) {
+            $student->courses()->sync($request->courses);
+        } else {
+            $student->courses()->detach();
+        }
+        
+        Session::flash('success', 'Student updated successfully');
         return redirect()->route('students.index');
     }
 

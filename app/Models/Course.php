@@ -15,5 +15,22 @@ class Course extends Model
     protected $fillable = [
         'name',
         'description',
+        'professor_id',
     ];
+
+    /**
+     * One-to-One relationship with Professor (inverse)
+     */
+    public function professor()
+    {
+        return $this->belongsTo(Professor::class);
+    }
+
+    /**
+     * Many-to-Many relationship with Students
+     */
+    public function students()
+    {
+        return $this->belongsToMany(Student::class, 'course_student');
+    }
 }

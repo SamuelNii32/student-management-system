@@ -42,6 +42,9 @@
                             <li class="nav-item">
                                 <a class="nav-link {{ request()->routeIs('students.*') ? 'active' : '' }}" href="{{ route('students.index') }}">Students</a>
                             </li>
+                            <li class="nav-item">
+                                <a class="nav-link {{ request()->routeIs('professors.*') ? 'active' : '' }}" href="{{ route('professors.index') }}">Professors</a>
+                            </li>
                         </ul>
                     </div>
                 </div>

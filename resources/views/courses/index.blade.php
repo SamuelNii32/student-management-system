@@ -16,6 +16,21 @@
                 <div class="card-body">
                     <h5 class="card-title">{{ $course->name }}</h5>
                     <p class="card-text">{{ Str::limit($course->description, 100) }}</p>
+                    <p class="card-text">
+                        <small class="text-muted">
+                            <strong>Professor:</strong> 
+                            @if($course->professor)
+                                {{ $course->professor->name }}
+                            @else
+                                Not assigned
+                            @endif
+                        </small>
+                    </p>
+                    <p class="card-text">
+                        <small class="text-muted">
+                            <strong>Students:</strong> {{ $course->students->count() }} enrolled
+                        </small>
+                    </p>
                     <div class="d-flex gap-2 flex-wrap">
                         <a href="{{ route('courses.show', $course->id) }}" class="btn btn-sm btn-info">View</a>
                         <a href="{{ route('courses.edit', $course->id) }}" class="btn btn-sm btn-primary">Edit</a>

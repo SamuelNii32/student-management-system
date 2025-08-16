@@ -23,7 +23,9 @@ class StoreStudentRequest extends FormRequest
     {
         return [
             'name' => 'required|string',
-            'email' => 'required|email'
+            'email' => 'required|email|unique:students,email',
+            'courses' => 'nullable|array',
+            'courses.*' => 'exists:courses,id',
         ];
     }
 }

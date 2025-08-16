@@ -9,8 +9,17 @@ class Student extends Model
 {
     /** @use HasFactory<\Database\Factories\StudentFactory> */
     use HasFactory;
+    
     protected $fillable = [
-        'name', // Add 'name' here
+        'name',
         'email', 
     ];
+
+    /**
+     * Many-to-Many relationship with Courses
+     */
+    public function courses()
+    {
+        return $this->belongsToMany(Course::class, 'course_student');
+    }
 }
